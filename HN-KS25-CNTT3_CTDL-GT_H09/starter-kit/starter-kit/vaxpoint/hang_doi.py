@@ -1,10 +1,3 @@
-"""Mục 4.2 (Pha 1) và Mục 4.6 (Pha 2): hàng khách tiêm chờ tiêm của trung tâm VaxPoint.
-
-Khách tiêm đến trước được tiêm trước. Mỗi phần tử trong hàng là mã tiêm chủng (chuỗi).
-LinkedQueue lưu dữ liệu bằng các Node nối nhau (head, tail); không dùng list hay collections.deque bên trong.
-"""
-
-
 class Node:
     def __init__(self, value, next=None):
         self.value = value
@@ -13,8 +6,8 @@ class Node:
 
 class LinkedQueue:
     def __init__(self):
-        self.head = None    # node đầu hàng (khách tiêm sắp được tiêm)
-        self.tail = None    # node cuối hàng (khách tiêm vừa đến)
+        self.head = None  # node đầu hàng (khách tiêm sắp được tiêm)
+        self.tail = None  # node cuối hàng (khách tiêm vừa đến)
         self._size = 0
 
     def is_empty(self):
@@ -38,34 +31,47 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        # HOAN_THIEN
         new_node = Node(value)
         if self.head is None:
             self.head = new_node
             self.tail = new_node
         else:
-            self.tail = self.head
-            self.head = new_node
+            self.tail.next = new_node  # SỬA: nối vào sau tail
+            self.tail = new_node  # SỬA: cập nhật lại tail
         self._size += 1
 
     def dequeue(self):
-        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
-        (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        # HOAN_THIEN
+        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")."""
         if self.is_empty():
-            raise IndexError("hàng đợi rỗng")
+            raise IndexError("hàng đợi rỗng")
         take_value = self.head.value
         self.head = self.head.next
+        if self.head is None:  # SỬA: nếu lấy phần tử cuối thì tail = None
+            self.tail = None
         self._size -= 1
         return take_value
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        # HOAN_THIEN
         return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        prev = None
+        current = self.head
+        while current is not None:
+            if current.value == value:
+                if prev is None:
+                    self.head = current.next
+                else:
+                    prev.next = current.next
+
+                if current == self.tail:
+                    self.tail = prev
+
+                self._size -= 1
+                return True
+            prev = current
+            current = current.next
+        return False

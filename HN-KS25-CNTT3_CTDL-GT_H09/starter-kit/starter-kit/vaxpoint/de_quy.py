@@ -7,14 +7,14 @@ def tong_lieu(ds_lieu):
     # HOAN_THIEN
     if len(ds_lieu) == 0:
         return 0
-    return ds_lieu[0] + ds_lieu[1:]
+    return ds_lieu[0] + tong_lieu(ds_lieu[1:])
 
 
 def la_doi_xung(ma):
     """Mã quà tặng đối xứng: đọc xuôi và đọc ngược giống nhau thì trả True, ngược lại trả False.
     Ví dụ: la_doi_xung("VXV") trả True; la_doi_xung("VX") trả False."""
     # SUA_LOI
-    if len(ma) > 1:
+    if len(ma) <= 1:
         return True
     if ma[0] != ma[-1]:
         return False
